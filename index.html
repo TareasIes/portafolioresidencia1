@@ -1,0 +1,1962 @@
+<!doctype html>
+<html lang="es">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portafolio Residencia Docente - Educación Tecnológica</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3a5f 0%, #2c5f7c 100%);
+            color: #333;
+            overflow-x: hidden;
+            height: 100%;
+        }
+
+        html {
+            height: 100%;
+        }
+
+        .container {
+            min-height: 100%;
+            position: relative;
+        }
+
+        /* Navigation */
+        .nav-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(30, 58, 95, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .nav-logo {
+            color: #ff8c42;
+            font-size: 1.2rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-item {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: #ff8c42;
+            transform: translateY(-2px);
+        }
+
+        /* Sections */
+        .section {
+            min-height: 100%;
+            padding: 6rem 2rem 2rem;
+            display: none;
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Portada */
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+            border-radius: 20px;
+            margin: 2rem auto;
+            max-width: 1000px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+
+        .hero-icon {
+            font-size: 4rem;
+            color: #ff8c42;
+            margin-bottom: 2rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            color: white;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero h2 {
+            font-size: 1.5rem;
+            color: #ff8c42;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .hero-author {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.8);
+            margin-top: 2rem;
+        }
+
+        /* Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border-left: 5px solid #ff8c42;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            color: #1e3a5f;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            color: #1e3a5f;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 2rem auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: #ff8c42;
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin: 2rem 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            width: 45%;
+            position: relative;
+        }
+
+        .timeline-icon {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #ff8c42;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            z-index: 10;
+        }
+
+        /* Tabs */
+        .tabs {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            margin: 2rem auto;
+            max-width: 1000px;
+        }
+
+        .tab-buttons {
+            display: flex;
+            background: #f8f9fa;
+        }
+
+        .tab-button {
+            flex: 1;
+            padding: 1rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            color: #666;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab-button.active {
+            background: white;
+            color: #1e3a5f;
+            border-bottom-color: #ff8c42;
+        }
+
+        .tab-content {
+            padding: 2rem;
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Flip Cards */
+        .flip-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .flip-card {
+            background-color: transparent;
+            width: 100%;
+            height: 200px;
+            perspective: 1000px;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .flip-card-front {
+            background: linear-gradient(135deg, #1e3a5f, #2c5f7c);
+            color: white;
+        }
+
+        .flip-card-back {
+            background: white;
+            color: #333;
+            transform: rotateY(180deg);
+        }
+
+        /* Diary */
+        .diary {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem auto;
+            max-width: 800px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .diary::before {
+            content: '';
+            position: absolute;
+            left: 2rem;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #ff8c42;
+        }
+
+        .diary-entry {
+            margin: 2rem 0;
+            padding-left: 2rem;
+            border-left: 3px solid #ddd;
+        }
+
+        .diary-date {
+            color: #ff8c42;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Section Headers */
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: white;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Buttons */
+        .btn {
+            background: #ff8c42;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            margin: 0.5rem;
+        }
+
+        .btn:hover {
+            background: #e67c3a;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid #ff8c42;
+            color: #ff8c42;
+        }
+
+        .btn-secondary:hover {
+            background: #ff8c42;
+            color: white;
+        }
+
+        /* Gallery Styles */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .gallery-item {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #1e3a5f, #ff8c42);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .gallery-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .gallery-placeholder-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.7;
+        }
+
+        .gallery-placeholder-text {
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        .gallery-info {
+            padding: 1.5rem;
+        }
+
+        .gallery-info h4 {
+            color: #1e3a5f;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .gallery-info p {
+            color: #666;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+
+        .gallery-category {
+            display: inline-block;
+            background: #ff8c42;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .upload-area {
+            border: 3px dashed #ff8c42;
+            border-radius: 15px;
+            padding: 3rem;
+            text-align: center;
+            background: rgba(255, 140, 66, 0.05);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            margin: 2rem 0;
+        }
+
+        .upload-area:hover {
+            background: rgba(255, 140, 66, 0.1);
+            border-color: #e67c3a;
+        }
+
+        .upload-area.dragover {
+            background: rgba(255, 140, 66, 0.15);
+            border-color: #e67c3a;
+            transform: scale(1.02);
+        }
+
+        .upload-icon {
+            font-size: 4rem;
+            color: #ff8c42;
+            margin-bottom: 1rem;
+        }
+
+        .upload-text {
+            color: #1e3a5f;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .upload-subtext {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            position: relative;
+            margin: 5% auto;
+            padding: 0;
+            width: 90%;
+            max-width: 800px;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .modal-image {
+            width: 100%;
+            max-height: 70vh;
+            object-fit: contain;
+            background: #f8f9fa;
+        }
+
+        .modal-info {
+            padding: 2rem;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2001;
+        }
+
+        .close-modal:hover {
+            background: rgba(0,0,0,0.9);
+        }
+
+        .gallery-filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 2px solid #ff8c42;
+            color: #ff8c42;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: #ff8c42;
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .timeline::before {
+                left: 20px;
+            }
+            
+            .timeline-item {
+                flex-direction: column !important;
+                align-items: flex-start;
+                padding-left: 60px;
+            }
+            
+            .timeline-content {
+                width: 100%;
+            }
+            
+            .timeline-icon {
+                left: 20px;
+            }
+            
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animations */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Flow diagram */
+        .flow-diagram {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .flow-symbol {
+            background: white;
+            border: 3px solid #1e3a5f;
+            padding: 1rem;
+            border-radius: 10px;
+            min-width: 120px;
+            text-align: center;
+            position: relative;
+        }
+
+        .flow-symbol.oval {
+            border-radius: 50px;
+            background: #ff8c42;
+            color: white;
+            border-color: #ff8c42;
+        }
+
+        .flow-symbol.diamond {
+            transform: rotate(45deg);
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .flow-symbol.diamond span {
+            transform: rotate(-45deg);
+            font-size: 0.8rem;
+        }
+
+        .flow-arrow {
+            font-size: 2rem;
+            color: #ff8c42;
+            animation: pulse 2s infinite;
+        }
+
+        .image-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.image-gallery img {
+  width: 300px;
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  object-fit: cover;
+}
+
+  .imagen-balance img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 20px auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  }
+
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="container"><!-- Navigation -->
+   <nav class="nav-bar">
+    <div class="nav-logo"><span>⚙️</span> <span id="nav-title">Portafolio Educación Tecnológica</span>
+    </div>
+    <ul class="nav-menu">
+     <li><a href="#" class="nav-item active" onclick="showSection('portada')">Inicio</a></li>
+     <li><a href="#" class="nav-item" onclick="showSection('presentacion')">Presentación</a></li>
+     <li><a href="#" class="nav-item" onclick="showSection('filosofia')">Filosofía</a></li>
+     <li><a href="#" class="nav-item" onclick="showSection('propuesta')">Propuesta</a></li>
+     <li><a href="#" class="nav-item" onclick="showSection('evaluacion')">Evaluación</a></li>
+     <li><a href="#" class="nav-item" onclick="showSection('evidencias')">Evidencias</a></li>
+     <li><a href="#" class="nav-item" onclick="showSection('diario')">Diario</a></li>
+     <li><a href="#" class="nav-item" onclick="showSection('balance')">Balance</a></li>
+    </ul>
+   </nav><!-- Portada -->
+   <section id="portada" class="section active">
+    <div class="hero">
+     <div class="hero-icon">
+      🔧⚡
+     </div>
+     <h1 id="main-title">Portafolio Final de Residencia Docente – Educación Tecnológica</h1>
+     <h2 id="main-subtitle">Trayecto, prácticas, reflexiones y proyección profesional</h2>
+     <div class="hero-author" id="author-display">
+"Goméz Guerra Facundo - Veliz Asael Alejandro"
+     </div>
+     <div style="margin-top: 2rem;"><button class="btn" onclick="showSection('presentacion')">Comenzar Exploración</button>
+     </div>
+    </div>
+   </section><!-- Presentación General -->
+   <section id="presentacion" class="section">
+    <div class="section-header">
+     <h2>Presentación General</h2>
+     <p>Este portafolio integra nuestro trayecto formativo en la enseñanza de la Educación Tecnológica</p>
+    </div>
+    <div class="card-grid">
+     <div class="card animate-on-scroll">
+      <div class="card-icon">
+       🎯
+      </div>
+      <h3>Filosofía Docente</h3>
+      <p>Fundamentos teóricos y enfoques pedagógicos que guían la práctica educativa en Educación Tecnológica.</p><button class="btn" onclick="showSection('filosofia')">Explorar</button>
+     </div>
+     <div class="card animate-on-scroll">
+      <div class="card-icon">
+       📚
+      </div>
+      <h3>Propuestas Didácticas</h3>
+      <p>Secuencias de enseñanza diseñadas para el aprendizaje significativo y práctico.</p><button class="btn" onclick="showSection('propuesta')">Ver Propuestas</button>
+     </div>
+     <div class="card animate-on-scroll">
+      <div class="card-icon">
+       📊
+      </div>
+      <h3>Evaluación Formativa</h3>
+      <p>Instrumentos y estrategias para acompañar el proceso de aprendizaje.</p><button class="btn" onclick="showSection('evaluacion')">Ver Evaluación</button>
+     </div>
+     <div class="card animate-on-scroll">
+      <div class="card-icon">
+       📸
+      </div>
+      <h3>Evidencias Visuales</h3>
+      <p>Galería de imágenes que documentan el proceso de enseñanza y los trabajos realizados.</p><button class="btn" onclick="showSection('evidencias')">Ver Galería</button>
+     </div>
+     <div class="card animate-on-scroll">
+      <div class="card-icon">
+       📖
+      </div>
+      <h3>Diario Reflexivo</h3>
+      <p>Reflexiones sobre la práctica docente y el proceso de enseñanza-aprendizaje.</p><button class="btn" onclick="showSection('diario')">Leer Reflexiones</button>
+     </div>
+     <div class="card animate-on-scroll">
+      <div class="card-icon">
+       🏫
+      </div>
+      <h3>Intervención Institucional</h3>
+      <p>Observaciones y aprendizajes del contexto educativo institucional.</p><button class="btn" onclick="showSection('intervencion')">Ver Intervención</button>
+     </div>
+     <div class="card animate-on-scroll">
+      <div class="card-icon">
+       ⚖️
+      </div>
+      <h3>Balance Final</h3>
+      <p>Síntesis de aprendizajes, fortalezas, desafíos y proyección profesional.</p><button class="btn" onclick="showSection('balance')">Ver Balance</button>
+     </div>
+    </div>
+   </section><!-- Filosofía Docente -->
+   <section id="filosofia" class="section">
+    <div class="section-header">
+     <h2>Filosofía Docente</h2>
+     <p>Principios y enfoques que fundamentan mi práctica educativa</p>
+    </div>
+    <div class="card-grid">
+
+     <div class="card animate-on-scroll">
+      <div class="card-icon">
+       🔧
+      </div>
+      <h3>Tecnología como Saber Práctico</h3>
+      <p>La tecnología es conocimiento en acción, que transforma la realidad a través del diseño y la resolución de problemas concretos.</p>
+     </div>
+         <div class="card animate-on-scroll">
+      <div class="card-icon">🔧</div>
+      <h3>Tecnología como Forma de Entender el Mundo</h3>
+      <p>La tecnología es una manera de relacionarnos con el entorno: cada objeto y proceso técnico refleja decisiones humanas, creatividad e intención.</p>
+    </div>
+
+     <div class="card animate-on-scroll">
+      <div class="card-icon">
+       🏗️
+      </div>
+      <h3>Aprendizaje por Proyectos</h3>
+      <p>Los estudiantes construyen conocimiento mediante la realización de proyectos tecnológicos significativos y contextualizados.</p>
+     </div>
+         <div class="card animate-on-scroll">
+      <div class="card-icon">🧩</div>
+      <h3>Identidad Docente</h3>
+      <p>Mi práctica se construye desde experiencias de taller que mostraron que aprender tecnología es descubrir lo que uno puede crear.</p>
+    </div>
+
+     <div class="card animate-on-scroll">
+      <div class="card-icon">
+       ⚙️
+      </div>
+      <h3>Aula taller </h3>
+      <p>El espacio educativo como laboratorio de experimentación donde teoría y práctica se integran naturalmente.</p>
+     </div>
+      <div class="card animate-on-scroll">
+      <div class="card-icon">🏗️</div>
+      <h3>Aula como Laboratorio</h3>
+      <p>Las clases fomentan la manipulación, el análisis, el trabajo en equipo y la reflexión sobre cada decisión técnica.</p>
+    </div>
+     <div class="card animate-on-scroll">
+      <div class="card-icon">
+       🔄
+      </div>
+      <h3>Teoría y Práctica</h3>
+      <p>Relación dialéctica entre conocimiento conceptual y aplicación práctica, donde ambos se enriquecen mutuamente.</p>
+     </div>
+        <div class="card animate-on-scroll">
+      <div class="card-icon">🧭</div>
+      <h3>Docente Acompañante</h3>
+      <p>No doy respuestas cerradas; acompaño procesos, planteo preguntas y ayudo a que cada grupo encuentre sus propias soluciones.</p>
+    </div>
+     <div class="card animate-on-scroll">
+      <div class="card-icon">
+       🧭
+      </div>
+      <h3>Docente como Guía</h3>
+      <p>El rol docente es facilitar el aprendizaje, orientar la reflexión y acompañar el proceso de construcción del conocimiento.</p>
+     </div>
+
+    <div class="card animate-on-scroll">
+      <div class="card-icon">💡</div>
+      <h3>Propósito Formativo</h3>
+      <p>Busco que los estudiantes comprendan su entorno, analicen críticamente los objetos y confíen en su capacidad para transformar ideas en creación.</p>
+    </div>
+     <div class="card animate-on-scroll">
+      <div class="card-icon">
+       💡
+      </div>
+      <h3>Pensamiento Crítico</h3>
+      <p>Desarrollo de la capacidad de análisis, evaluación y reflexión sobre las implicancias sociales y ambientales de la tecnología.</p>
+     </div>
+
+    <div class="card animate-on-scroll">
+      <div class="card-icon">🔄</div>
+      <h3>Reflexión y Mejora Continua</h3>
+      <p>Aprendí a sostener la incertidumbre propia de la tecnología y a fortalecer la evaluación formativa para acompañar procesos reales.</p>
+    </div>
+    </div>
+   </section><!-- Propuesta Didáctica -->
+   <section id="propuesta" class="section">
+    <div class="section-header">
+     <h2>Propuesta Didáctica General</h2>
+     <p>Secuencias de enseñanza integradas para el aprendizaje significativo</p>
+    </div>
+    <div class="timeline">
+     <div class="timeline-item">
+      <div class="timeline-icon">
+       ⚡
+      </div>
+      <div class="timeline-content">
+       <h3>Secuencia 1: Energía e Impacto Ambiental</h3>
+       <p>Análisis de fuentes energéticas y desarrollo de proyectos que integran conocimiento científico y conciencia ambiental.</p><button class="btn btn-secondary" onclick="showTab('energia-tab')">Ver Detalles</button>
+      </div>
+     </div>
+     <div class="timeline-item">
+      <div class="timeline-icon">
+       🔍
+      </div>
+      <div class="timeline-content">
+       <h3>Secuencia 2: Análisis de Objetos Técnicos</h3>
+       <p>Metodología sistemática para comprender la complejidad tecnológica a través del análisis multidimensional de objetos cotidianos.</p><button class="btn btn-secondary" onclick="showTab('objetos-tab')">Ver Análisis</button>
+      </div>
+     </div>
+     <div class="timeline-item">
+      <div class="timeline-icon">
+       📊
+      </div>
+      <div class="timeline-content">
+       <h3>Secuencia 3: Diagramas de Flujo</h3>
+       <p>Desarrollo del pensamiento algorítmico y representación gráfica de procesos tecnológicos y de resolución de problemas.</p><button class="btn btn-secondary" onclick="showTab('diagramas-tab')">Ver Diagramas</button>
+      </div>
+     </div>
+    </div><!-- Tabs para las secuencias -->
+    <div class="tabs" id="secuencias-tabs" style="display: none;">
+     <div class="tab-buttons"><button class="tab-button active" onclick="showTabContent('energia')">Energía</button> <button class="tab-button" onclick="showTabContent('objetos')">Objetos</button> <button class="tab-button" onclick="showTabContent('diagramas')">Diagramas</button>
+     </div>
+     <div class="tab-content active" id="energia">
+      <h3>🌱 Energía e Impacto Ambiental</h3>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin: 1.5rem 0;">
+       <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 10px;">
+        <h4>📋 Fundamentación</h4>
+        <p>Integración de conceptos energéticos con conciencia ambiental.</p>
+       </div>
+       <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 10px;">
+        <h4>🎯 Actividades</h4>
+        <p>Investigación de fuentes renovables, diseño de soluciones eficientes.</p>
+       </div>
+       <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 10px;">
+        <h4>📊 Evaluación</h4>
+        <p>Proyecto final: fuentes de energia renovables.</p>
+       </div>
+      </div>
+     </div>
+     <div class="tab-content" id="objetos">
+      <h3>🔍 Análisis de Objetos Técnicos</h3>
+      <div class="flip-grid">
+       <div class="flip-card">
+        <div class="flip-card-inner">
+         <div class="flip-card-front">
+          <h4>🏗️ Estructural</h4>
+          <p>Forma y materiales</p>
+         </div>
+         <div class="flip-card-back">
+          <p>Análisis de componentes, materiales utilizados y estructura física del objeto.</p>
+         </div>
+        </div>
+       </div>
+       <div class="flip-card">
+        <div class="flip-card-inner">
+         <div class="flip-card-front">
+          <h4>⚙️ Funcional</h4>
+          <p>Cómo funciona</p>
+         </div>
+         <div class="flip-card-back">
+          <p>Estudio del funcionamiento, mecanismos y principios físicos involucrados.</p>
+         </div>
+        </div>
+       </div>
+       <div class="flip-card">
+        <div class="flip-card-inner">
+         <div class="flip-card-front">
+          <h4>💰 Económico</h4>
+          <p>Costos y valor</p>
+         </div>
+         <div class="flip-card-back">
+          <p>Análisis de costos de producción, precio de mercado y relación costo-beneficio.</p>
+         </div>
+        </div>
+       </div>
+       <div class="flip-card">
+        <div class="flip-card-inner">
+         <div class="flip-card-front">
+          <h4>🌍 Tecnologico</h4>
+          <p>Marterial y proceso</p>
+         </div>
+         <div class="flip-card-back">
+          <p>Procesos y materiales de elaboración.</p>
+         </div>
+        </div>
+       </div>
+       <div class="flip-card">
+        <div class="flip-card-inner">
+         <div class="flip-card-front">
+          <h4>👥 Relacional</h4>
+          <p>Impacto social</p>
+         </div>
+         <div class="flip-card-back">
+          <p>Análisis del impacto en la sociedad, trabajo y relaciones humanas.</p>
+         </div>
+        </div>
+       </div>
+       <div class="flip-card">
+        <div class="flip-card-inner">
+         <div class="flip-card-front">
+          <h4>📈 Comparativo</h4>
+          <p>En relacion con otros</p>
+         </div>
+         <div class="flip-card-back">
+          <p>Estudio de las diferencias y similitudes con otros.</p>
+         </div>
+        </div>
+       </div>
+       <div class="flip-card">
+        <div class="flip-card-inner">
+         <div class="flip-card-front">
+          <h4>🎨 Morfológico</h4>
+          <p>Diseño y forma</p>
+         </div>
+         <div class="flip-card-back">
+          <p>Análisis del diseño, estética, ergonomía y aspectos visuales.</p>
+         </div>
+        </div>
+       </div>
+       <div class="flip-card">
+        <div class="flip-card-inner">
+         <div class="flip-card-front">
+          <h4>🔧 De funcionamiento</h4>
+          <p>Aspectos técnicos</p>
+         </div>
+         <div class="flip-card-back">
+          <p>Especificaciones técnicas, rendimiento y características operativas.</p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div style="text-align: center; margin-top: 2rem;">
+       <p><strong>Ejemplo aplicado:</strong> Análisis completo de una bicicleta urbana</p>
+      </div>
+     </div>
+     <div class="tab-content" id="diagramas">
+      <h3>📊 Diagramas de Flujo</h3>
+      <div style="background: white; padding: 2rem; border-radius: 15px; margin: 1rem 0;">
+       <h4>Símbolos Básicos</h4>
+       <div class="flow-diagram">
+        <div class="flow-symbol oval"><span>INICIO</span>
+        </div>
+        <div class="flow-arrow">
+         →
+        </div>
+        <div class="flow-symbol"><span>PROCESO</span>
+        </div>
+        <div class="flow-arrow">
+         →
+        </div>
+        <div class="flow-symbol diamond"><span>¿DECISIÓN?</span>
+        </div>
+        <div class="flow-arrow">
+         →
+        </div>
+        <div class="flow-symbol oval"><span>FIN</span>
+        </div>
+       </div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+       <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 10px;">
+        <h4>🎯 Propósito</h4>
+        <p>Desarrollar pensamiento algorítmico y capacidad de representación gráfica de procesos.</p>
+       </div>
+       <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 10px;">
+        <h4>🔧 Aplicaciones</h4>
+        <p>Procesos de fabricación, resolución de problemas técnicos, algoritmos de diseño.</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Evaluación Formativa -->
+   <section id="evaluacion" class="section">
+    <div class="section-header">
+     <h2>Evaluación Formativa</h2>
+     <p>Instrumentos y estrategias para acompañar el aprendizaje</p>
+    </div>
+    <div class="card-grid">
+     <div class="card animate-on-scroll">
+      <div class="card-icon">
+       ❓
+      </div>
+      <h3>¿Qué Evalúo?</h3>
+      <ul style="text-align: left; color: #666;">
+       <li>Proceso de diseño y resolución de problemas</li>
+       <li>Comprensión de conceptos tecnológicos</li>
+       <li>Habilidades técnicas</li>
+       <li>Reflexión crítica sobre impactos</li>
+       <li>Trabajo colaborativo y comunicación</li>
+      </ul>
+     </div>
+     <div class="card animate-on-scroll">
+      <div class="card-icon">
+       🔍
+      </div>
+      <h3>¿Cómo Evalúo?</h3>
+      <ul style="text-align: left; color: #666;">
+       <li>Evaluación continua durante el proceso</li>
+       <li>Observación directa en el aula</li>
+       <li>Análisis de producciones y proyectos</li>
+       <li>Autoevaluación y coevaluación</li>
+       <li>Retroalimentación constante</li>
+      </ul>
+     </div>
+     <div class="card animate-on-scroll">
+      <div class="card-icon">
+       🛠️
+      </div>
+      <h3>Instrumentos</h3>
+      <ul style="text-align: left; color: #666;">
+       <li>Rúbricas de evaluación por competencias</li>
+       <li>Listas de cotejo para procedimientos</li>
+       <li>Fichas técnicas de proyectos</li>
+       <li>Registros de observación directa</li>
+      </ul>
+     </div>
+     <div class="card animate-on-scroll">
+      <div class="card-icon">
+       🎯
+      </div>
+      <h3>Propósito</h3>
+      <ul style="text-align: left; color: #666;">
+       <li>Mejorar el proceso de aprendizaje</li>
+       <li>Identificar dificultades tempranamente</li>
+       <li>Ajustar estrategias didácticas</li>
+       <li>Promover la autorregulación</li>
+       <li>Valorar el progreso individual</li>
+      </ul>
+     </div>
+    </div>
+    <div style="background: white; border-radius: 15px; padding: 2rem; margin: 2rem auto; max-width: 800px; box-shadow: 0 8px 25px rgba(0,0,0,0.1);">
+     <h3 style="color: #1e3a5f; text-align: center; margin-bottom: 2rem;">📁 Evidencias de Aprendizaje</h3>
+     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+      <div style="text-align: center; padding: 1rem; background: #f8f9fa; border-radius: 10px;">
+       <div style="font-size: 2rem; margin-bottom: 0.5rem;">
+        📋
+       </div>
+       <p><strong>Fichas Técnicas</strong><br>
+        Especificaciones de proyectos</p>
+      </div>
+      <div style="text-align: center; padding: 1rem; background: #f8f9fa; border-radius: 10px;">
+       <div style="font-size: 2rem; margin-bottom: 0.5rem;">
+        ✏️
+       </div>
+       <p><strong>Bocetos</strong><br>
+        Diseños y planificaciones</p>
+      </div>
+      <div style="text-align: center; padding: 1rem; background: #f8f9fa; border-radius: 10px;">
+       <div style="font-size: 2rem; margin-bottom: 0.5rem;">
+        📊
+       </div>
+       <p><strong>Cuadros Comparativos</strong><br>
+        Análisis de alternativas</p>
+      </div>
+      <div style="text-align: center; padding: 1rem; background: #f8f9fa; border-radius: 10px;">
+       <div style="font-size: 2rem; margin-bottom: 0.5rem;">
+        🏗️
+       </div>
+       <p><strong>Proyectos</strong><br>
+        Productos finalizados</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Evidencias Visuales -->
+   <section id="evidencias" class="section">
+    <div class="section-header">
+     <h2>Evidencias Visuales</h2>
+     <p>Galería de imágenes que documentan el proceso de enseñanza y los trabajos realizados</p>
+    </div><!-- Área de carga de imágenes -->
+    <div class="upload-area" onclick="document.getElementById('fileInput').click()" ondrop="handleDrop(event)" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)">
+     <div class="upload-icon">
+      📸
+     </div>
+     <div class="upload-text">
+      Agregar Imágenes
+     </div>
+     <div class="upload-subtext">
+      Haz clic aquí o arrastra imágenes para subirlas<br>
+       Formatos soportados: JPG, PNG, GIF (máx. 5MB)
+     </div><input type="file" id="fileInput" class="file-input" multiple accept="image/*" onchange="handleFileSelect(event)">
+    </div><!-- Filtros de categoría -->
+    <div class="gallery-filters"><button class="filter-btn active" onclick="filterGallery('all')">Todas</button> <button class="filter-btn" onclick="filterGallery('proyectos')">Proyectos</button> <button class="filter-btn" onclick="filterGallery('proceso')">Proceso</button> <button class="filter-btn" onclick="filterGallery('evaluacion')">Evaluación</button> <button class="filter-btn" onclick="filterGallery('aula')">Aula</button>
+    </div><!-- Galería de imágenes -->
+    <div class="gallery-grid" id="galleryGrid"><!-- Ejemplos de evidencias (placeholders) -->
+
+<div class="gallery-item" data-category="proyectos" onclick="openModal(this)">
+  <div class="gallery-image">
+    <div class="gallery-placeholder">
+      <div class="gallery-placeholder-icon">🔧</div>
+      <div class="gallery-placeholder-text">
+        Proyecto de Transformación de energía 
+      </div>
+    </div>
+  </div>
+  <div class="gallery-info">
+    <h4>Energía no Renovable - Energía Renovable</h4>
+    <p>Proyectos desarrollados por estudiantes para representar energías renovables a pequeña escala, integrando conceptos de física y sustentabilidad.</p>
+    <a class="gallery-category" href="energia.pdf" target="_blank">Proyectos</a>
+  </div>
+</div>
+
+
+      <div class="gallery-item" data-category="proceso" onclick="openModal(this)">
+      <div class="gallery-image">
+       <div class="gallery-placeholder">
+        <div class="gallery-placeholder-icon">
+         ⚙️
+        </div>
+        <div class="gallery-placeholder-text">
+         Análisis de Objetos
+        </div>
+       </div>
+      </div>
+      <div class="gallery-info">
+       <h4>Analisis de Bicicleta</h4>
+       <p>Actividad de análisis estructural y funcional donde los estudiantes identifican componentes y sistemas de una bicicleta.</p>
+       <a class="gallery-category" href="analisis.pdf" target="_blank">Analisis</a>
+      </div>
+     </div>
+     <div class="gallery-item" data-category="proceso" onclick="openModal(this)">
+      <div class="gallery-image">
+       <div class="gallery-placeholder">
+        <div class="gallery-placeholder-icon">
+         📋
+        </div>
+        <div class="gallery-placeholder-text">
+         Diagramas de Flujo
+        </div>
+       </div>
+      </div>
+      <div class="gallery-info">
+       <h4>Representación de Procesos</h4>
+       <p>Diagramas elaborados por estudiantes para representar procesos tecnológicos cotidianas.</p>
+       <a class="gallery-category" href="diagrama.pdf" target="_blank">Proceso</a>
+      </div>
+     </div>
+      <div class="gallery-item" data-category="aula" onclick="openModal(this)">
+      <div class="gallery-image">
+       <div class="gallery-placeholder">
+        <div class="gallery-placeholder-icon">
+         🏗️
+        </div>
+        <div class="gallery-placeholder-text">
+         Aula en Acción
+        </div>
+       </div>
+      </div>
+      <div class="gallery-info">
+       <h4>Trabajo Colaborativo</h4>
+       <p>Estudiantes trabajando en equipos durante la construcción de prototipos, aplicando metodología de aula .</p><span class="gallery-category">Aula </span>
+      </div>
+     </div>
+      <div class="gallery-item" data-category="evaluacion" onclick="openModal(this)">
+      <div class="gallery-image">
+       <div class="gallery-placeholder">
+        <div class="gallery-placeholder-icon">
+         📊
+        </div>
+        <div class="gallery-placeholder-text">
+         Instrumentos de Evaluación
+        </div>
+       </div>
+      </div>
+
+      <div class="gallery-info">
+       <h4>Rúbricas y Fichas Técnicas</h4>
+       <p>Ejemplos de instrumentos de evaluación formativa utilizados para acompañar el proceso de aprendizaje.</p><span class="gallery-category">Evaluación</span>
+      </div>
+     </div>        
+    </div>
+<section class="gallery-section">
+  <h2 class="section-title">Imágenes complementarias</h2>
+  <div class="image-gallery">
+    <img src="1.jpeg" alt="Imagen 1">
+    <img src="2.jpeg" alt="Imagen 2">
+    <img src="3.jpeg" alt="Imagen 3">
+    <img src="4.jpeg" alt="Imagen 4">
+    <img src="5.jpeg" alt="Imagen 5">
+    <img src="6.jpeg" alt="Imagen 6">
+    <img src="7.jpeg" alt="Imagen 7">
+    <img src="8.jpeg" alt="Imagen 8">
+  </div>
+</section>
+
+   </section><!-- Modal para vista ampliada -->
+   <div id="imageModal" class="modal" onclick="closeModal()">
+    <div class="modal-content" onclick="event.stopPropagation()"><button class="close-modal" onclick="closeModal()">×</button>
+     <div id="modalImageContainer"></div>
+     <div class="modal-info">
+      <h3 id="modalTitle"></h3>
+      <p id="modalDescription"></p><span id="modalCategory" class="gallery-category"></span>
+     </div>
+    </div>
+   </div><!-- Diario Reflexivo -->
+   <section id="diario" class="section">
+    <div class="section-header">
+     <h2>Diario Reflexivo</h2>
+     <p>Reflexiones sobre la práctica docente y el proceso formativo</p>
+    </div>
+    <div class="diary">
+     <div class="diary-entry">
+      <div class="diary-date">
+       📅 Entrada 1: Dificultad Conceptual
+      </div>
+      <h4>El desafío de la abstracción tecnológica</h4>
+      <p>Durante las primeras clases observamos que los estudiantes tenían dificultades para comprender conceptos abstractos como "sistema tecnológico" o "proceso de diseño". La tendencia era enfocarse únicamente en el objeto físico, sin considerar las relaciones, flujos de información y contextos que lo rodean.</p>
+      <p><strong>Reflexión:</strong> Decidimos implementar estrategias más visuales y experienciales, utilizando mapas conceptuales, diagramas de sistemas y actividades de desarmado de objetos para hacer visible lo invisible.</p>
+     </div>
+     <div class="diary-entry">
+      <div class="diary-date">
+       📅 Entrada 2: Decisión Pedagógica
+      </div>
+      <h4>Del trabajo individual al colaborativo</h4>
+      <p>Inicialmente planificamos actividades individuales para el análisis de objetos técnicos, pero notamos que los estudiantes se enriquecían mucho más cuando compartían sus descubrimientos y perspectivas con sus compañeros.</p>
+      <p><strong>Decisión:</strong> Reestructuré las actividades hacia un formato de trabajo en equipos pequeños, donde cada integrante se especializa en un tipo de análisis (funcional, económico, ambiental) y luego comparten para construir una visión integral del objeto.</p>
+     </div>
+     <div class="diary-entry">
+      <div class="diary-date">
+       📅 Entrada 3: Trabajo en Pareja Pedagógica
+      </div>
+      <h4>La riqueza del intercambio profesional</h4>
+      <p>Enseñar con otro implica escuchar activamente, no solo cooperar. Requiere flexibilidad para ceder espacios y aceptar intervenciones ajenas permitiendo reconocer mis propias fortalezas y las del otro, descubriendo que planificar con otro enriquece el contenido y amplía las miradas sobre los estudiantes. Reafirmamos que la docencia no se realiza en solitario.</p>
+      <p><strong>Aprendizaje:</strong> La reflexión compartida y la observación mutua son herramientas poderosas para el desarrollo profesional. He aprendido a valorar la retroalimentación como oportunidad de crecimiento.</p>
+     </div>
+    </div>
+
+      <div class="card-grid" style="margin-bottom: 2rem;">
+
+    <div class="card animate-on-scroll">
+      <div class="card-icon">📄</div>
+      <h3>Portafolio Veliz Asael Alejandro</h3>
+      <p>Accede al documento completo en línea.</p>
+      <a href="PVeliz.pdf" target="_blank" class="btn" style="margin-top: 1rem;">
+        Abrir Documento
+      </a>
+    </div>
+
+    <div class="card animate-on-scroll">
+      <div class="card-icon">📄</div>
+      <h3>Portafolio Goméz Guerra Facundo</h3>
+      <p>Consulta el portafolio completo desde el navegador.</p>
+      <a href="PGomez.pdf" target="_blank" class="btn" style="margin-top: 1rem;">
+        Abrir Documento
+      </a>
+    </div>
+
+  </div>
+   </section><!-- Intervención Institucional -->
+   <section id="intervencion" class="section">
+    <div class="section-header">
+     <h2>Intervención Institucional</h2>
+     <p>Observaciones y aprendizajes del contexto educativo</p>
+    </div>
+    <div class="card-grid">
+     <div class="card animate-on-scroll">
+      <div class="card-icon">
+       🏫
+      </div>
+      <h3>Contexto Institucional</h3>
+      <p>Observación de la cultura institucional, dinámicas organizacionales y su impacto en el proceso educativo. Análisis de recursos disponibles y limitaciones del contexto.</p>
+     </div>
+     <div class="card animate-on-scroll">
+      <div class="card-icon">
+       👥
+      </div>
+      <h3>Comunidad Educativa</h3>
+      <p>Interacción con directivos, docentes y estudiantes. Comprensión de expectativas, necesidades de los actores educativo.</p>
+     </div>
+     <div class="card animate-on-scroll">
+      <div class="card-icon">
+       📚
+      </div>
+      <h3>Proyecto Educativo</h3>
+      <p>Alineación de las propuestas didácticas con el proyecto institucional y los objetivos curriculares. Contribución al desarrollo integral de los estudiantes.</p>
+     </div>
+     <div class="card animate-on-scroll">
+      <div class="card-icon">
+       🔄
+      </div>
+      <h3>Aprendizaje Docente</h3>
+      <p>Desarrollo de competencias profesionales a través de la práctica reflexiva, el intercambio con compañeros y la adaptación al contexto específico.</p>
+     </div>
+    </div>
+   </section><!-- Balance Final -->
+   <section id="balance" class="section">
+    <div class="section-header">
+     <h2>Balance Final</h2>
+     <p>Síntesis de aprendizajes y proyección profesional</p>
+     <div class="imagen-balance">
+  <img src="balance.jpeg" alt="Balance Final completo">
+</div>
+    </div>
+    <div class="tabs">
+     <div class="tab-buttons"><button class="tab-button active" onclick="showTabContent('aprendizajes')">Aprendizajes</button> <button class="tab-button" onclick="showTabContent('fortalezas')">Fortalezas</button> <button class="tab-button" onclick="showTabContent('desafios')">Desafíos</button> <button class="tab-button" onclick="showTabContent('metas')">Metas</button>
+     </div>
+     <div class="tab-content active" id="aprendizajes">
+      <h3>🎓 Aprendizajes Clave</h3>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+  <div style="background:#f8f9fa; padding:1.5rem; border-radius:10px;">
+      <h4>📘 Enseñar Tecnología</h4>
+      <p>Acompañar procesos completos: explicar, experimentar, resolver imprevistos y reflexionar sobre decisiones técnicas.</p>
+    </div>
+       <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 10px;">
+        <h4>📚 Enseñanza de la Tecnología</h4>
+        <p>La tecnología se enseña mejor cuando se integra teoría y práctica, promoviendo el pensamiento crítico sobre sus implicancias sociales y ambientales.</p>
+       </div>
+   <div style="background:#f8f9fa; padding:1.5rem; border-radius:10px;">
+      <h4>🛠️ Aprendizaje en Taller</h4>
+      <p>El taller exige organización, clima emocional adecuado, seguridad, materiales, acompañamiento constante y anticipación de problemas.</p>
+    </div>
+       <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 10px;">
+        <h4>📊 Evaluación Formativa</h4>
+        <p>La evaluación continua y reflexiva es fundamental para acompañar el aprendizaje y ajustar las estrategias didácticas.</p>
+       </div>
+        <div style="background:#f8f9fa; padding:1.5rem; border-radius:10px;">
+      <h4>📊 Evaluación Formativa</h4>
+      <p>Evaluar es observar, registrar, orientar y conversar. La evaluación se volvió guía continua, no cierre final.</p>
+    </div>
+       <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 10px;">
+        <h4>👥 Co-docencia</h4>
+        <p>El trabajo colaborativo entre docentes enriquece la práctica educativa y promueve el desarrollo profesional continuo.</p>
+       </div>
+         <div style="background:#f8f9fa; padding:1.5rem; border-radius:10px;">
+      <h4>👥 Co-docencia</h4>
+      <p>El trabajo colaborativo amplió la mirada, diversificó estrategias y fortaleció la reflexión sobre la práctica.</p>
+    </div>
+      </div>
+     </div>
+     <div class="tab-content" id="fortalezas">
+      <h3>💪 Fortalezas Desarrolladas</h3>
+      <ul style="font-size: 1.1rem; line-height: 2;">
+       <li>✅ Capacidad para diseñar secuencias didácticas integradas</li>
+         <li>✅ Explicaciones claras y accesibles</li>
+       <li>✅ Habilidad para gestionar el aula  de manera efectiva</li>
+        <li>✅ Acompañamiento respetuoso y atento</li>
+       <li>✅ Competencia en evaluación formativa y retroalimentación</li>
+       <li>✅ Desarrollo de pensamiento reflexivo sobre la práctica</li>
+       <li>✅ Capacidad de trabajo colaborativo y comunicación</li>
+       <li>✅ Adaptabilidad a diferentes ritmos y contextos educativos</li>
+      </ul>
+     </div>
+     <div class="tab-content" id="desafios">
+      <h3>🎯 Desafíos Identificados</h3>
+      <ul style="font-size: 1.1rem; line-height: 2;">
+       <li>🔄 Perfeccionar la gestión del tiempo en actividades prácticas</li>
+         <li>🔄 Atender más profundamente la diversidad de ritmos de aprendizaje</li>
+       <li>🔄 Desarrollar mayor variedad de estrategias de evaluación</li>
+       <li>🔄 Fortalecer la integración con otras áreas curriculares</li>
+       <li>🔄 Mejorar la atención a la diversidad en el aula</li>
+       <li>🔄 Incorporar más tecnologías digitales en la enseñanza</li>
+       <li>🔄 Desarrollar proyectos de mayor impacto comunitario</li>
+      </ul>
+     </div>
+     <div class="tab-content" id="metas">
+      <h3>🚀 Metas Profesionales</h3>
+      <div class="card-grid">
+       <div class="card">
+        <div class="card-icon">
+         📊
+        </div>
+        <h4>Evaluación Formativa</h4>
+        <p>Profundizar en estrategias de evaluación auténtica y desarrollo de rúbricas más precisas para el área tecnológica.</p>
+       </div>
+       <div class="card">
+        <div class="card-icon">
+         🔧
+        </div>
+        <h4>Perfeccionamiento Técnico</h4>
+        <p>Actualizar conocimientos en nuevas tecnologías y herramientas digitales para enriquecer la propuesta didáctica.</p>
+       </div>
+       <div class="card">
+        <div class="card-icon">
+         🌱
+        </div>
+        <h4>Enfoque Ambiental</h4>
+        <p>Desarrollar proyectos tecnológicos con mayor énfasis en sustentabilidad y responsabilidad ambiental.</p>
+       </div>
+
+    <div class="card">
+      <div class="card-icon">📘</div>
+      <h3>Perfeccionar Estrategias Pedagógicas</h3>
+      <p>Profundizar en metodologías activas y en la evaluación formativa para consolidar la autonomía y el pensamiento crítico.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">💻</div>
+      <h3>Integrar Tecnología Digital</h3>
+      <p>Incorporar recursos digitales y registros técnicos para enriquecer la experiencia de aprendizaje.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">👥</div>
+      <h3>Trabajo Colaborativo</h3>
+      <p>Seguir desarrollando docencia compartida para diversificar estrategias y fortalecer decisiones pedagógicas.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">🌍</div>
+      <h3>Vinculación con el Entorno</h3>
+      <p>Diseñar proyectos situados que aborden problemáticas reales y fortalezcan la educación tecnológica contextualizada.</p>
+    </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Cierre -->
+   <section id="cierre" class="section">
+    <div class="hero">
+     <div class="hero-icon">
+      🌟
+     </div>
+     <h2 style="color: white; margin-bottom: 2rem;">Reflexión Final</h2>
+     <p style="font-size: 1.3rem; color: #ff8c42; font-style: italic; margin-bottom: 2rem;" id="closing-message">"La tecnología no es solo herramienta, es pensamiento en acción que transforma la realidad y construye el futuro"</p>
+     <p style="color: rgba(255,255,255,0.9); font-size: 1.1rem; margin-bottom: 2rem;">Este portafolio representa mi crecimiento como docente de Educación Tecnológica, integrando reflexión, práctica y proyección profesional en un trayecto de aprendizaje continuo.</p><button class="btn" onclick="showSection('portada')">🏠 Volver al Inicio</button>
+    </div>
+   </section>
+  </div>
+  <script>
+        // Configuration object
+        const defaultConfig = {
+            portfolio_title: "Portafolio Final de Residencia Docente – Educación Tecnológica",
+            portfolio_subtitle: "Trayecto, prácticas, reflexiones y proyección profesional",
+            author_name: "Goméz Guerra Facundo - Veliz Asael Alejandro",
+            closing_quote: "La tecnología no es solo herramienta, es pensamiento en acción que transforma la realidad y construye el futuro"
+        };
+
+        // Navigation functionality
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show target section
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.classList.add('active');
+            }
+            
+            // Update navigation
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Find and activate corresponding nav item
+            const activeNavItem = document.querySelector(`[onclick="showSection('${sectionId}')"]`);
+            if (activeNavItem) {
+                activeNavItem.classList.add('active');
+            }
+            
+            // Trigger animations
+            setTimeout(() => {
+                animateOnScroll();
+            }, 100);
+        }
+
+        // Tab functionality for sequences
+        function showTab(tabId) {
+            const tabsContainer = document.getElementById('secuencias-tabs');
+            tabsContainer.style.display = 'block';
+            
+            // Scroll to tabs
+            tabsContainer.scrollIntoView({ behavior: 'smooth' });
+            
+            // Activate appropriate tab based on tabId
+            if (tabId === 'energia-tab') {
+                showTabContent('energia');
+            } else if (tabId === 'objetos-tab') {
+                showTabContent('objetos');
+            } else if (tabId === 'diagramas-tab') {
+                showTabContent('diagramas');
+            }
+        }
+
+        // Tab content switching
+        function showTabContent(contentId) {
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Show target content
+            const targetContent = document.getElementById(contentId);
+            if (targetContent) {
+                targetContent.classList.add('active');
+            }
+            
+            // Update tab buttons
+            const tabButtons = document.querySelectorAll('.tab-button');
+            tabButtons.forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            // Find and activate corresponding button
+            const activeButton = document.querySelector(`[onclick="showTabContent('${contentId}')"]`);
+            if (activeButton) {
+                activeButton.classList.add('active');
+            }
+        }
+
+        // Animation on scroll
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.animate-on-scroll');
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+
+        // Element SDK implementation
+        async function onConfigChange(config) {
+            // Update main title
+            const mainTitle = document.getElementById('main-title');
+            if (mainTitle) {
+                mainTitle.textContent = config.portfolio_title || defaultConfig.portfolio_title;
+            }
+            
+            // Update subtitle
+            const mainSubtitle = document.getElementById('main-subtitle');
+            if (mainSubtitle) {
+                mainSubtitle.textContent = config.portfolio_subtitle || defaultConfig.portfolio_subtitle;
+            }
+            
+            // Update author name
+            const authorDisplay = document.getElementById('author-display');
+            if (authorDisplay) {
+                authorDisplay.textContent = config.author_name || defaultConfig.author_name;
+            }
+            
+            // Update nav title
+            const navTitle = document.getElementById('nav-title');
+            if (navTitle) {
+                navTitle.textContent = "Portafolio Educación Tecnológica";
+            }
+            
+            // Update closing quote
+            const closingMessage = document.getElementById('closing-message');
+            if (closingMessage) {
+                closingMessage.textContent = config.closing_quote || defaultConfig.closing_quote;
+            }
+        }
+
+        // Initialize Element SDK
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig: defaultConfig,
+                onConfigChange: onConfigChange,
+                mapToCapabilities: (config) => ({
+                    recolorables: [],
+                    borderables: [],
+                    fontEditable: undefined,
+                    fontSizeable: undefined
+                }),
+                mapToEditPanelValues: (config) => new Map([
+                    ["portfolio_title", config.portfolio_title || defaultConfig.portfolio_title],
+                    ["portfolio_subtitle", config.portfolio_subtitle || defaultConfig.portfolio_subtitle],
+                    ["author_name", config.author_name || defaultConfig.author_name],
+                    ["closing_quote", config.closing_quote || defaultConfig.closing_quote]
+                ])
+            });
+        }
+
+        // Gallery functionality
+        let uploadedImages = [];
+
+        function handleFileSelect(event) {
+            const files = event.target.files;
+            handleFiles(files);
+        }
+
+        function handleDrop(event) {
+            event.preventDefault();
+            event.stopPropagation();
+            
+            const uploadArea = event.currentTarget;
+            uploadArea.classList.remove('dragover');
+            
+            const files = event.dataTransfer.files;
+            handleFiles(files);
+        }
+
+        function handleDragOver(event) {
+            event.preventDefault();
+            event.stopPropagation();
+            event.currentTarget.classList.add('dragover');
+        }
+
+        function handleDragLeave(event) {
+            event.preventDefault();
+            event.stopPropagation();
+            event.currentTarget.classList.remove('dragover');
+        }
+
+        function handleFiles(files) {
+            Array.from(files).forEach(file => {
+                if (file.type.startsWith('image/') && file.size <= 5 * 1024 * 1024) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        const imageData = {
+                            id: Date.now() + Math.random(),
+                            src: e.target.result,
+                            name: file.name,
+                            category: 'proyectos', // Default category
+                            title: file.name.replace(/\.[^/.]+$/, ""), // Remove extension
+                            description: 'Imagen subida por el usuario'
+                        };
+                        
+                        uploadedImages.push(imageData);
+                        addImageToGallery(imageData);
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    // Show inline message instead of alert
+                    showMessage('Archivo no válido. Solo se permiten imágenes menores a 5MB.');
+                }
+            });
+        }
+
+        function addImageToGallery(imageData) {
+            const galleryGrid = document.getElementById('galleryGrid');
+            
+            const galleryItem = document.createElement('div');
+            galleryItem.className = 'gallery-item';
+            galleryItem.setAttribute('data-category', imageData.category);
+            galleryItem.onclick = () => openModal(galleryItem);
+            
+            galleryItem.innerHTML = `
+                <div class="gallery-image">
+                    <img src="${imageData.src}" alt="${imageData.title}" 
+                         onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\\"gallery-placeholder\\"><div class=\\"gallery-placeholder-icon\\">❌</div><div class=\\"gallery-placeholder-text\\">Error al cargar imagen</div></div>';">
+                </div>
+                <div class="gallery-info">
+                    <h4>${imageData.title}</h4>
+                    <p>${imageData.description}</p>
+                    <span class="gallery-category">${getCategoryName(imageData.category)}</span>
+                    <button class="btn" style="margin-top: 1rem; font-size: 0.8rem; padding: 0.5rem 1rem;" onclick="event.stopPropagation(); removeImage('${imageData.id}')">Eliminar</button>
+                </div>
+            `;
+            
+            // Store image data in element for modal
+            galleryItem.imageData = imageData;
+            
+            galleryGrid.appendChild(galleryItem);
+        }
+
+        function removeImage(imageId) {
+            uploadedImages = uploadedImages.filter(img => img.id != imageId);
+            
+            // Remove from DOM
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            galleryItems.forEach(item => {
+                if (item.imageData && item.imageData.id == imageId) {
+                    item.remove();
+                }
+            });
+            
+            showMessage('Imagen eliminada correctamente');
+        }
+
+        function getCategoryName(category) {
+            const categories = {
+                'proyectos': 'Proyectos',
+                'proceso': 'Proceso',
+                'evaluacion': 'Evaluación',
+                'aula': 'Aula Taller'
+            };
+            return categories[category] || 'General';
+        }
+
+        function filterGallery(category) {
+            const items = document.querySelectorAll('.gallery-item');
+            const buttons = document.querySelectorAll('.filter-btn');
+            
+            // Update active button
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Filter items
+            items.forEach(item => {
+                if (category === 'all' || item.getAttribute('data-category') === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        function openModal(galleryItem) {
+            const modal = document.getElementById('imageModal');
+            const modalImageContainer = document.getElementById('modalImageContainer');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalDescription = document.getElementById('modalDescription');
+            const modalCategory = document.getElementById('modalCategory');
+            
+            // Get data from gallery item
+            const title = galleryItem.querySelector('h4').textContent;
+            const description = galleryItem.querySelector('p').textContent;
+            const category = galleryItem.querySelector('.gallery-category').textContent;
+            
+            // Get image source
+            const img = galleryItem.querySelector('img');
+            let imageSrc = '';
+            
+            if (img && img.src) {
+                imageSrc = img.src;
+            } else {
+                // For placeholder items, create a visual representation
+                const placeholder = galleryItem.querySelector('.gallery-placeholder');
+                if (placeholder) {
+                    const icon = placeholder.querySelector('.gallery-placeholder-icon').textContent;
+                    const text = placeholder.querySelector('.gallery-placeholder-text').textContent;
+                    modalImageContainer.innerHTML = `
+                        <div style="height: 400px; background: linear-gradient(135deg, #1e3a5f, #ff8c42); display: flex; flex-direction: column; align-items: center; justify-content: center; color: white;">
+                            <div style="font-size: 6rem; margin-bottom: 1rem;">${icon}</div>
+                            <div style="font-size: 1.5rem; text-align: center; padding: 0 2rem;">${text}</div>
+                        </div>
+                    `;
+                }
+            }
+            
+            if (imageSrc) {
+                modalImageContainer.innerHTML = `<img src="${imageSrc}" alt="${title}" class="modal-image" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\\"height: 400px; background: #f8f9fa; display: flex; align-items: center; justify-content: center; color: #666;\\">Error al cargar la imagen</div>';">`;
+            }
+            
+            modalTitle.textContent = title;
+            modalDescription.textContent = description;
+            modalCategory.textContent = category;
+            
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function showMessage(message) {
+            // Create a toast message instead of alert
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: #ff8c42;
+                color: white;
+                padding: 1rem 2rem;
+                border-radius: 10px;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+                z-index: 3000;
+                animation: slideIn 0.3s ease;
+            `;
+            toast.textContent = message;
+            
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => {
+                    document.body.removeChild(toast);
+                }, 300);
+            }, 3000);
+        }
+
+        // Add CSS for toast animations
+        const toastStyles = document.createElement('style');
+        toastStyles.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(toastStyles);
+
+        // Initialize animations and interactions
+        document.addEventListener('DOMContentLoaded', function() {
+            animateOnScroll();
+            
+            // Add scroll listener for animations
+            window.addEventListener('scroll', animateOnScroll);
+            
+            // Initialize with default config
+            onConfigChange(defaultConfig);
+            
+            // Close modal with Escape key
+            document.addEventListener('keydown', function(event) {
+                if (event.key === 'Escape') {
+                    closeModal();
+                }
+            });
+        });
+
+        // Add some interactive behaviors
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add hover effects to cards
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-8px) scale(1.02)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+        });
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a02215483631e9c',t:'MTc2MzQxMjkzOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
